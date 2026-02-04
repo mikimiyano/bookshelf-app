@@ -1,0 +1,291 @@
+/* Claudeテーマカラー */
+:root {
+    --claude-primary: #D97757;      /* コーラルオレンジ */
+    --claude-primary-dark: #C4684A; /* ダークコーラル */
+    --claude-bg: #FAF9F7;           /* クリーム系背景 */
+    --claude-text: #3D3929;         /* ダークブラウン */
+    --claude-text-light: #6B6355;   /* ライトブラウン */
+    --claude-accent: #E8E4DD;       /* アクセント背景 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--claude-text);
+    background-color: var(--claude-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--claude-primary);
+    color: white;
+    padding: 1rem 2rem;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+header a:hover {
+    opacity: 0.8;
+}
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    color: var(--claude-text);
+}
+
+.message {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.message.success {
+    background-color: #FEF3EE;
+    color: var(--claude-primary-dark);
+    border: 1px solid var(--claude-primary);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 3rem;
+    background-color: white;
+    border-radius: 8px;
+    color: var(--claude-text-light);
+}
+
+.actions {
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+    background-color: var(--claude-text-light);
+    color: white;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--claude-text);
+}
+
+.btn-primary {
+    background-color: var(--claude-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--claude-primary-dark);
+}
+
+.btn-danger {
+    background-color: #B84233;
+}
+
+.btn-danger:hover {
+    background-color: #9A3729;
+}
+
+.btn-small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.book-table th,
+.book-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--claude-accent);
+}
+
+.book-table th {
+    background-color: var(--claude-accent);
+    font-weight: 600;
+    color: var(--claude-text);
+}
+
+.book-table tr:hover {
+    background-color: var(--claude-bg);
+}
+
+.book-table a {
+    color: var(--claude-primary);
+    text-decoration: none;
+}
+
+.book-table a:hover {
+    text-decoration: underline;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.actions-cell .btn {
+    margin-right: 0.25rem;
+}
+
+.book-detail {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.book-detail dl {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+}
+
+.book-detail dt {
+    font-weight: 600;
+    color: var(--claude-text-light);
+}
+
+.book-detail dd {
+    color: var(--claude-text);
+}
+
+.book-detail .description {
+    white-space: pre-wrap;
+}
+
+.book-form {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--claude-text);
+}
+
+.form-group .required {
+    color: var(--claude-primary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--claude-accent);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+/* 日付入力欄の年・月・日のスペースを均一にする */
+.form-group input[type="date"] {
+    font-family: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", "Consolas", monospace;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--claude-primary);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #B84233;
+}
+
+.error-message {
+    display: block;
+    color: #B84233;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+footer {
+    background-color: var(--claude-text);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 1rem;
+    }
+
+    .book-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .book-detail dl {
+        grid-template-columns: 1fr;
+    }
+
+    .book-detail dt {
+        margin-top: 1rem;
+    }
+}

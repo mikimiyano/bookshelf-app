@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+<body>
+<div th:fragment="content">
+    <h1 th:text="${isNew} ? '本の登録' : '本の編集'"></h1>
+
+    <form th:action="${isNew} ? @{/books} : @{/books/{id}(id=${book.id})}"
+          th:object="${book}" method="post" class="book-form">
+
+        <div class="form-group">
+            <label for="title">タイトル <span class="required">*</span></label>
+            <input type="text" id="title" th:field="*{title}"
+                   th:classappend="${#fields.hasErrors('title')} ? 'error'" required>
+            <span th:if="${#fields.hasErrors('title')}" class="error-message"
+                  th:errors="*{title}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="author">著者 <span class="required">*</span></label>
+            <input type="text" id="author" th:field="*{author}"
+                   th:classappend="${#fields.hasErrors('author')} ? 'error'" required>
+            <span th:if="${#fields.hasErrors('author')}" class="error-message"
+                  th:errors="*{author}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="publishedDate">出版日</label>
+            <input type="date" id="publishedDate" th:field="*{publishedDate}">
+        </div>
+
+        <div class="form-group">
+            <label for="description">説明</label>
+            <textarea id="description" th:field="*{description}" rows="5"
+                      th:classappend="${#fields.hasErrors('description')} ? 'error'"></textarea>
+            <span th:if="${#fields.hasErrors('description')}" class="error-message"
+                  th:errors="*{description}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary"
+                    th:text="${isNew} ? '登録' : '更新'"></button>
+            <a th:href="${isNew} ? @{/books} : @{/books/{id}(id=${book.id})}"
+               class="btn">キャンセル</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

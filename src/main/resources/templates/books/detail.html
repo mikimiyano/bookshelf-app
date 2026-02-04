@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+<body>
+<div th:fragment="content">
+    <h1>本の詳細</h1>
+
+    <div th:if="${message}" class="message success" th:text="${message}"></div>
+
+    <div class="book-detail">
+        <dl>
+            <dt>タイトル</dt>
+            <dd th:text="${book.title}"></dd>
+
+            <dt>著者</dt>
+            <dd th:text="${book.author}"></dd>
+
+            <dt>出版日</dt>
+            <dd th:text="${book.publishedDate ?: '未登録'}"></dd>
+
+            <dt>説明</dt>
+            <dd th:text="${book.description ?: '未登録'}" class="description"></dd>
+        </dl>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/books/{id}/edit(id=${book.id})}" class="btn btn-primary">編集</a>
+        <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('本当に削除しますか？')">削除</button>
+        </form>
+        <a th:href="@{/books}" class="btn">一覧に戻る</a>
+    </div>
+</div>
+</body>
+</html>
